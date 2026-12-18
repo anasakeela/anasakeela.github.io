@@ -30,11 +30,16 @@ body{height:100vh;height:100dvh;overflow:hidden;background:#F7EFE2;color:#4a3524
 .q{font-family:Q,serif;font-size:min(6.4vw,3.7vh,2.1rem);line-height:2.05;text-align:center;color:#3b2a1c;margin:0;position:relative;z-index:1}
 .bas{display:block}
 .n{white-space:nowrap;font-family:Q,serif;color:#b88a4e;font-size:.9em}
-.a{transition:background .3s;border-radius:10px}
-.a.on{background:#f0d29f}
+.a{transition:color .3s;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.a.on{color:#8a4b12;background:linear-gradient(transparent 38%,#f3dcb2 38%,#f3dcb2 86%,transparent 86%)}
 .dua{text-align:center;color:#6b4423;margin:0;font-size:clamp(.74rem,1.75vh,.95rem);line-height:1.8;background:#fffaf2;border:1px solid #ead8bd;border-radius:16px;padding:clamp(5px,1vh,12px) 12px}
 .share{display:block;margin:0 auto;border:0;background:#25a35a;color:#fff;font-family:H;font-weight:700;font-size:clamp(.82rem,1.9vh,1rem);padding:clamp(8px,1.3vh,12px) 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(37,163,90,.25)}
 footer{text-align:center;font-size:clamp(.62rem,1.4vh,.75rem);color:#a58a6c}
+.gate{position:fixed;inset:0;z-index:9;background:rgba(247,239,226,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.gate[hidden]{display:none}
+.gate p{margin:0;font-family:H;font-weight:700;font-size:1.25rem;color:#6b4423;line-height:1.8}
+.gate button{border:0;background:#b88a4e;color:#fff;font-family:H;font-weight:700;font-size:1.3rem;padding:18px 40px;border-radius:999px;cursor:pointer;box-shadow:0 10px 28px rgba(184,138,78,.4);animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -76,12 +81,12 @@ const go=k=>{if(k>=A.length)return stop();i=k;mark();au.src=U(k);au.play().catch
 au.onended=()=>on&&go(i+1);
 b.onclick=()=>{if(on)return stop();on=true;b.textContent='⏸ إيقاف';go(0)};
 A.forEach((e,k)=>e.onclick=ev=>{ev.stopPropagation();on=true;b.textContent='⏸ إيقاف';go(k)});
-/* تشغيل تلقائي عند الفتح؛ وإن منعه المتصفح يبدأ مع أول لمسة في الصفحة */
-const auto=()=>{if(on)return;on=true;b.textContent='⏸ إيقاف';i=0;mark();au.src=U(0);
-  au.play().catch(()=>{on=false;i=-1;mark();b.textContent='▶ استمع';
-    const f=ev=>{['click','touchend'].forEach(t=>document.removeEventListener(t,f,true));if(ev.target.closest('#pl,#sh,.a'))return;if(!on){on=true;b.textContent='⏸ إيقاف';go(0)}};
-    ['click','touchend'].forEach(t=>document.addEventListener(t,f,true))})};
-auto();})();
+/* تشغيل تلقائي عند الفتح؛ وإن منعه الجوال يبدأ مع أول لمسة في أي مكان */
+on=true;b.textContent='⏸ إيقاف';i=0;mark();au.src=U(0);
+au.play().catch(()=>{on=false;i=-1;mark();b.textContent='▶ استمع';
+  const f=ev=>{['click','touchend'].forEach(t=>document.removeEventListener(t,f,true));if(ev.target.closest('#pl,#sh,.a'))return;if(!on){on=true;b.textContent='⏸ إيقاف';go(0)}};
+  ['click','touchend'].forEach(t=>document.addEventListener(t,f,true))});
+})();
 </script>
 </body>
 </html>
