@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.samsoomtota",
+    "sha256_cert_fingerprints": ["B6:6E:4B:B1:E8:89:65:0B:37:37:41:DE:61:1A:46:96:A2:D9:06:41:F6:56:5A:1C:D0:53:72:83:32:89:8F:D0"]
+  }
+}]
