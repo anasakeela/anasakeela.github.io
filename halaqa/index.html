@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التقرير اليومي للحلقة – متابعة طلاب التحفيظ</title>
 <meta name="description" content="أداة مجانية لمعلم الحلقة القرآنية: تقرير يومي وأسبوعي جاهز للواتساب، وتصميم صورة للتقرير، ورسائل شكر أسبوعية وشهرية للأهالي.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c98a2b">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -210,7 +213,14 @@ footer a{color:var(--brown)}
     <li>اطبعها (بطاقتان في كل ورقة A4) أو حمّلها صورًا وأرسلها. مقاس البطاقة 21 × 10 سم.</li>
   </ol>
 
-  <h3>٥. تعديل صف أو حذفه</h3>
+  <h3>٥. بدون إنترنت</h3>
+  <ul>
+    <li>افتح الأداة مرة واحدة وأنت متصل بالإنترنت، وبعدها تعمل بدون إنترنت.</li>
+    <li>لتثبيتها كتطبيق على الجوال: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».</li>
+    <li>الإرسال على واتساب يحتاج إنترنت، أما التسجيل والنسخ والتصميم ورسائل الشكر فتعمل بدونه.</li>
+  </ul>
+
+  <h3>٦. تعديل صف أو حذفه</h3>
   <ul>
     <li>من داخل «✏️ أسماء الطلاب»: «تعديل اسم الصف» أو «حذف هذا الصف».</li>
   </ul>
@@ -607,6 +617,7 @@ $('tdl').addEventListener('click',async()=>{
 $('helpBtn').addEventListener('click',()=>$('hdlg').hidden=false);
 $('hclose').addEventListener('click',()=>$('hdlg').hidden=true);
 $('hdlg').addEventListener('click',e=>{if(e.target.id==='hdlg')$('hdlg').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!CLASSES.length&&!store.get('h_seen_help',false)){$('hdlg').hidden=false;store.set('h_seen_help',true)}
 load();
 }
