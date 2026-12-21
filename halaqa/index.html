@@ -17,6 +17,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .wrap{max-width:760px;margin:auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:linear-gradient(160deg,#e9b45c,#c98a2b);color:#3a2408;padding:28px 0 22px}
+header .wrap{position:relative}
+.help{position:absolute;top:0;left:16px;width:44px;height:44px;border-radius:50%;border:2px solid #3a240855;background:#fff8ea;color:#3a2408;font:700 22px Alexandria,sans-serif}
+header h1{padding-left:56px}
+.hbox h3{font-family:Alexandria,sans-serif;font-size:17px;margin:16px 0 4px;color:var(--brown)}
+.hbox ol,.hbox ul{margin:0;padding-inline-start:22px}
+.hbox li{margin:3px 0}
+.hbox .note{background:#f3e3c3;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px}
 header h1{font-size:clamp(26px,6vw,40px)}
 header p{margin:6px 0 0;opacity:.85}
 .tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -95,6 +102,7 @@ footer a{color:var(--brown)}
 <body>
 
 <header><div class="wrap">
+  <button class="help" id="helpBtn" aria-label="تعليمات استخدام الأداة" title="التعليمات">؟</button>
   <h1>🌟 التقرير اليومي للحلقة</h1>
   <p>اختر الصف، ثم اضغط على الطالب الذي عنده ملاحظة فقط، والباقي يُحسب أنه أتمّ.</p>
   <div class="tabs" id="tabs"></div>
@@ -168,6 +176,48 @@ footer a{color:var(--brown)}
     <p class="hint">على الجوال: اضغط مطوّلًا على أي بطاقة لحفظها أو مشاركتها.</p>
     <div class="cards" id="tcards"></div>
   </div>
+</div></div>
+
+<div class="dlg" id="hdlg" hidden><div class="dbox hbox">
+  <h2>❓ تعليمات استخدام الأداة</h2>
+
+  <h3>١. أول مرة: أضف صفّك</h3>
+  <ol>
+    <li>اضغط «➕ إضافة صف» في الأعلى، واكتب اسم الصف، ثم «إضافة».</li>
+    <li>افتح «✏️ أسماء الطلاب» والصق أسماء الطلاب، كل اسم في سطر، ثم «حفظ الأسماء».</li>
+    <li>عندك أكثر من صف؟ أضف كل صف بنفس الطريقة، وتنقّل بينها من الأزرار في الأعلى.</li>
+  </ol>
+
+  <h3>٢. كل يوم: سجّل الحلقة</h3>
+  <ol>
+    <li>اختر الصف.</li>
+    <li>اضغط فقط على الطالب اللي عنده ملاحظة: <b>⭐ زيادة</b> (حفظ أكثر من صفحة)، <b>❌ حفظ</b>، <b>❌ مراجعة</b>، <b>❌ زي</b>، <b>❌ غائب</b>.</li>
+    <li>الطالب اللي ما تضغط عليه يُحسب أنه أتمّ الحفظ والتسميع ✅.</li>
+    <li>أرسل التقرير بزر «📤 واتساب»، أو انسخه، أو اضغط «🖼️ تصميم» لتحصل عليه كصورة.</li>
+    <li>في اليوم التالي اضغط «يوم جديد» لتبدأ من الصفر (يبدأ لحاله أيضًا مع تغيّر التاريخ).</li>
+  </ol>
+
+  <h3>٣. التقرير الأسبوعي</h3>
+  <ul>
+    <li>افتح «🗓️ التقرير الأسبوعي»: يُجمع لحاله من أيام الأسبوع (من السبت حتى اليوم)، وجاهز للإرسال أو النسخ.</li>
+  </ul>
+
+  <h3>٤. رسائل الشكر للأهالي</h3>
+  <ol>
+    <li>اضغط «🎖️ رسائل شكر للأهالي» واختر أسبوعية أو شهرية.</li>
+    <li>الطلاب المواظبون (حضور وحفظ ومراجعة في كل الأيام) يتحدّدون لحالهم، ويمكنك إضافة أو إزالة أي طالب.</li>
+    <li>اكتب اسمك واسم المدرسة مرة واحدة، ثم «إنشاء البطاقات».</li>
+    <li>اطبعها (بطاقتان في كل ورقة A4) أو حمّلها صورًا وأرسلها. مقاس البطاقة 21 × 10 سم.</li>
+  </ol>
+
+  <h3>٥. تعديل صف أو حذفه</h3>
+  <ul>
+    <li>من داخل «✏️ أسماء الطلاب»: «تعديل اسم الصف» أو «حذف هذا الصف».</li>
+  </ul>
+
+  <div class="note">🔒 <b>بياناتك عندك فقط:</b> الصفوف والأسماء تُحفظ على جهازك ومتصفحك، ولا تُرفع إلى الموقع، ولا يراها أحد غيرك. لذلك إذا فتحت الأداة من جهاز أو متصفح آخر ستجدها فارغة، وإذا مسحت بيانات المتصفح تُمسح معها. احتفظ بقائمة الأسماء في ملاحظة عندك.</div>
+
+  <div class="drow"><button class="btn cp" id="hclose">فهمت</button></div>
 </div></div>
 
 <div id="printArea"></div>
@@ -554,6 +604,10 @@ $('tdl').addEventListener('click',async()=>{
   }
 });
 
+$('helpBtn').addEventListener('click',()=>$('hdlg').hidden=false);
+$('hclose').addEventListener('click',()=>$('hdlg').hidden=true);
+$('hdlg').addEventListener('click',e=>{if(e.target.id==='hdlg')$('hdlg').hidden=true});
+if(!CLASSES.length&&!store.get('h_seen_help',false)){$('hdlg').hidden=false;store.set('h_seen_help',true)}
 load();
 }
 </script>
